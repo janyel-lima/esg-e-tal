@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📖 ESG Bookmark Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style/style.css" />
+</head>
+<body>
+
+  <!-- Theme Toggle -->
+  <button id="themeToggle" class="theme-toggle" title="Alternar tema">
+    <span id="themeIcon">🌙</span>
+  </button>
+
+  <!-- Background particles -->
+  <div class="bg-particles" aria-hidden="true">
+    <div class="leaf leaf-1">🌿</div><div class="leaf leaf-2">🍃</div>
+    <div class="leaf leaf-3">🌱</div><div class="leaf leaf-4">🍀</div>
+    <div class="leaf leaf-5">🌿</div><div class="leaf leaf-6">🌳</div>
+    <div class="leaf leaf-7">🌲</div><div class="leaf leaf-8">🌾</div>
+    <div class="leaf leaf-9">🍂</div><div class="leaf leaf-10">🌸</div>
+    <div class="leaf leaf-11">♻️</div><div class="leaf leaf-12">💧</div>
+    <div class="leaf leaf-13">☀️</div><div class="leaf leaf-14">🌍</div>
+    <div class="leaf leaf-15">🌬️</div><div class="leaf leaf-16">⚡</div>
+    <div class="leaf leaf-17">🌊</div><div class="leaf leaf-18">🤝</div>
+    <div class="leaf leaf-19">❤️</div><div class="leaf leaf-20">📚</div>
+    <div class="leaf leaf-21">⚖️</div><div class="leaf leaf-22">🔬</div>
+    <div class="leaf leaf-23">🌡️</div>
+  </div>
+
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-badge"><img src="./img/esg-logo.png" alt="ESG Logo" /></div>
+      <h1 class="app-title">Bookmark Studio</h1>
+      <p class="app-subtitle">Crie marcadores de livro personalizados com propósito</p>
+    </header>
+
+    <!-- Step Indicator — 4 steps -->
+    <div class="steps-indicator">
+      <div class="step-item active" id="stepDot1">
+        <div class="step-dot">1</div>
+        <span class="step-label">Modelo</span>
+      </div>
+      <div class="step-line" id="stepLine1"></div>
+      <div class="step-item" id="stepDot2">
+        <div class="step-dot">2</div>
+        <span class="step-label">Marcador</span>
+      </div>
+      <div class="step-line" id="stepLine2"></div>
+      <div class="step-item" id="stepDot3">
+        <div class="step-dot">3</div>
+        <span class="step-label">Crachá</span>
+      </div>
+      <div class="step-line" id="stepLine3"></div>
+      <div class="step-item" id="stepDot4">
+        <div class="step-dot">4</div>
+        <span class="step-label">Imprimir</span>
+      </div>
+    </div>
+
+    <!-- ===== STEP 1: Choose Template ===== -->
+    <section class="step-panel active" id="step1">
+      <div class="panel-content">
+        <h2 class="panel-title">Escolha o modelo</h2>
+        <p class="panel-desc">Selecione o formato do seu marcador de livro</p>
+
+        <div class="template-grid">
+          <div class="template-card" id="tmplVertical" data-template="vertical">
+            <div class="template-preview vertical-prev">
+              <img src="./img/vertical.png" id="prevImgV" alt="Marcador Vertical" class="template-thumb" />
+            </div>
+            <div class="template-info">
+              <h3>📏 Vertical</h3>
+              <p>Clássico • 5,5 × 18 cm</p>
+              <div class="eco-tag">♻️ Formato tradicional</div>
+            </div>
+            <div class="template-check">✓</div>
+          </div>
+
+          <div class="template-card" id="tmplHorizontal" data-template="horizontal">
+            <div class="template-preview horizontal-prev">
+              <img src="./img/horizontal.png" id="prevImgH" alt="Marcador Horizontal" class="template-thumb" />
+            </div>
+            <div class="template-info">
+              <h3>📐 Horizontal</h3>
+              <p>Panorâmico • 18 × 6 cm</p>
+              <div class="eco-tag">🌱 Formato especial</div>
+            </div>
+            <div class="template-check">✓</div>
+          </div>
+        </div>
+
+        <button class="btn-next" id="btn1Next" disabled>
+          Continuar <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== STEP 2: Customize Bookmark ===== -->
+    <section class="step-panel" id="step2">
+      <div class="panel-content wide">
+        <h2 class="panel-title">📏 Personalize o marcador</h2>
+        <p class="panel-desc">Digite o nome e ajuste as configurações de texto do marcador</p>
+
+        <div class="customize-layout">
+          <div class="controls-panel">
+            <div class="form-group">
+              <label class="form-label">✍️ Nome ou texto</label>
+              <input type="text" id="nameInput" class="form-input" placeholder="Ex: Ana Beatriz, Clube do Livro..." maxlength="40" />
+              <span class="char-count" id="charCount">0/40</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">🔤 Tamanho da fonte</label>
+              <div class="slider-row">
+                <input type="range" id="fontSizeSlider" min="16" max="72" value="32" class="form-slider" />
+                <span class="slider-val" id="fontSizeVal">32px</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">🎨 Cor do texto</label>
+              <div class="color-options" id="bmColorOptions">
+                <button class="color-btn active" data-color="#3B2507" style="background:#3B2507" title="Marrom escuro"></button>
+                <button class="color-btn" data-color="#1a3a1a" style="background:#1a3a1a" title="Verde escuro"></button>
+                <button class="color-btn" data-color="#7B5C1E" style="background:#7B5C1E" title="Dourado"></button>
+                <button class="color-btn" data-color="#4a0e0e" style="background:#4a0e0e" title="Vinho"></button>
+                <button class="color-btn" data-color="#ffffff" style="background:#ffffff; border:2px solid #999" title="Branco"></button>
+                <button class="color-btn" data-color="custom" style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)" title="Personalizado" id="bmCustomColorBtn"></button>
+                <input type="color" id="bmCustomColorInput" value="#000000" style="display:none" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">🔡 Estilo da fonte</label>
+              <select id="fontFamily" class="form-select">
+                <option value="'Cinzel', serif">Cinzel (Clássico)</option>
+                <option value="'Crimson Text', serif">Crimson (Elegante)</option>
+                <option value="Georgia, serif">Georgia (Tradicional)</option>
+                <option value="'Times New Roman', serif">Times New Roman</option>
+                <option value="Palatino, serif">Palatino (Refinado)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">↕️ Posição vertical</label>
+              <div class="slider-row">
+                <input type="range" id="posYSlider" min="5" max="90" value="40" class="form-slider" />
+                <span class="slider-val" id="posYVal">40%</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">↔️ Posição horizontal</label>
+              <div class="slider-row">
+                <input type="range" id="posXSlider" min="10" max="90" value="50" class="form-slider" />
+                <span class="slider-val" id="posXVal">50%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-panel">
+            <div class="preview-label">Pré-visualização do marcador</div>
+            <div class="canvas-wrapper">
+              <canvas id="previewCanvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-back" id="btn2Back">← Voltar</button>
+          <button class="btn-next" id="btn2Next" disabled>
+            Configurar crachá <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STEP 3: Customize Badge (Crachá) ===== -->
+    <section class="step-panel" id="step3">
+      <div class="panel-content wide">
+        <h2 class="panel-title">🏷️ Personalize o crachá</h2>
+        <p class="panel-desc">Digite o nome e ajuste as configurações de texto do crachá</p>
+
+        <div class="customize-layout">
+          <div class="controls-panel">
+            <div class="form-group">
+              <label class="form-label">✍️ Nome ou texto</label>
+              <input type="text" id="badgeNameInput" class="form-input" placeholder="Ex: Ana Beatriz, Leitora Apaixonada..." maxlength="40" />
+              <span class="char-count" id="badgeCharCount">0/40</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">🔤 Tamanho da fonte</label>
+              <div class="slider-row">
+                <input type="range" id="badgeFontSizeSlider" min="16" max="72" value="28" class="form-slider" />
+                <span class="slider-val" id="badgeFontSizeVal">28px</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">🎨 Cor do texto</label>
+              <div class="color-options" id="bdColorOptions">
+                <button class="color-btn active" data-color="#3B2507" style="background:#3B2507" title="Marrom escuro"></button>
+                <button class="color-btn" data-color="#1a3a1a" style="background:#1a3a1a" title="Verde escuro"></button>
+                <button class="color-btn" data-color="#7B5C1E" style="background:#7B5C1E" title="Dourado"></button>
+                <button class="color-btn" data-color="#4a0e0e" style="background:#4a0e0e" title="Vinho"></button>
+                <button class="color-btn" data-color="#ffffff" style="background:#ffffff; border:2px solid #999" title="Branco"></button>
+                <button class="color-btn" data-color="custom" style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)" title="Personalizado" id="bdCustomColorBtn"></button>
+                <input type="color" id="bdCustomColorInput" value="#000000" style="display:none" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">🔡 Estilo da fonte</label>
+              <select id="badgeFontFamily" class="form-select">
+                <option value="'Cinzel', serif">Cinzel (Clássico)</option>
+                <option value="'Crimson Text', serif">Crimson (Elegante)</option>
+                <option value="Georgia, serif">Georgia (Tradicional)</option>
+                <option value="'Times New Roman', serif">Times New Roman</option>
+                <option value="Palatino, serif">Palatino (Refinado)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">↕️ Posição vertical</label>
+              <div class="slider-row">
+                <input type="range" id="badgePosYSlider" min="5" max="90" value="55" class="form-slider" />
+                <span class="slider-val" id="badgePosYVal">55%</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">↔️ Posição horizontal</label>
+              <div class="slider-row">
+                <input type="range" id="badgePosXSlider" min="10" max="90" value="50" class="form-slider" />
+                <span class="slider-val" id="badgePosXVal">50%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-panel">
+            <div class="preview-label">Pré-visualização do crachá</div>
+            <div class="canvas-wrapper">
+              <canvas id="badgePreviewCanvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-back" id="btn3Back">← Voltar</button>
+          <button class="btn-next" id="btn3Next" disabled>
+            Ver impressão <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STEP 4: Print ===== -->
+    <section class="step-panel" id="step4">
+      <div class="panel-content wide">
+        <h2 class="panel-title">Pronto para imprimir!</h2>
+        <p class="panel-desc">Folha A4 com marcador e crachá — clique em imprimir</p>
+
+        <div class="print-controls">
+          <span class="print-info-tag">📄 Marcador + Crachá · folha A4 · tamanho real</span>
+          <button class="btn-print" id="btnPrint">🖨️ Imprimir</button>
+        </div>
+
+        <div class="a4-preview-wrapper">
+          <div class="a4-label">Folha A4 — Pré-visualização</div>
+          <div class="a4-sheet" id="a4Sheet">
+            <canvas id="a4Canvas"></canvas>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-back" id="btn4Back">← Voltar</button>
+          <button class="btn-next" id="btnDownload">⬇️ Baixar PNG</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p>🌍 Feito com propósito · ESG Bookmark Studio · Imprima, reutilize, inspire</p>
+      <button class="btn-reset" id="btnReset" title="Recomeçar do zero">
+        <span class="reset-icon">↺</span> Nova configuração
+      </button>
+    </footer>
+  </div>
+
+  <div id="printArea" style="display:none;"></div>
+  <script src="./script/script.js"></script>
+</body>
+</html>
